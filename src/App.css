@@ -1,1 +1,10 @@
+@font-face {
+  font-family: 'CustomFont';
+  src: url('CARTOON\ FREE.otf');
 
+}
+
+h1{
+  font-family: 'CustomFont';
+  font-size: 500px;
+}
