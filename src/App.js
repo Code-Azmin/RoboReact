@@ -1,16 +1,22 @@
 import React from 'react';
 import CardList from './CardList';
-import { robots } from './robots.js';
 import SearchBox from './SearchBox.js';
 import './App.css';
+import Scroll from './Scroll.js';
 
  class App extends React.Component {
   constructor() {
     super()
     this.state = {
-      robots: robots,
+      robots: [] ,
       searchfield: ''
     }
+  }
+
+  componentDidMount() {
+    fetch('https://jsonplaceholder.typicode.com/users')
+      .then(response => response.json())
+      .then(users => this.setState({ robots: users }));
   }
 
   onsearchChange = (event) => {
@@ -27,7 +33,9 @@ import './App.css';
     <div className = "tc">
         <h1 className='f1'>RoboFriends</h1>
         <SearchBox searchChange={this.onsearchChange} />
-        <CardList robots={filteredRobots} />
+        <Scroll>
+          <CardList robots={filteredRobots} />
+        </Scroll>
     </div>
   );
   }
